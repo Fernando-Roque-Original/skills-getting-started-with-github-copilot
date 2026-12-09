@@ -38,6 +38,30 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+    },
+    "Soccer": {
+        "description": "Team drills, conditioning, and friendly matches",
+        "schedule": "Tuesdays and Thursdays, 3:30 PM - 5:00 PM",
+        "max_participants": 24,
+        "participants": ["alex@mergington.edu"]
+    },
+    "Digital Art Club": {
+        "description": "Explore illustration, pixel art, and digital design",
+        "schedule": "Wednesdays, 3:15 PM - 4:30 PM",
+        "max_participants": 16,
+        "participants": ["maya@mergington.edu"]
+    },
+    "Robotics Team": {
+        "description": "Design, build, and program autonomous competition robots",
+        "schedule": "Mondays, 3:30 PM - 5:00 PM",
+        "max_participants": 20,
+        "participants": ["lucas@mergington.edu"]
+    },
+    "Jazz Band": {
+        "description": "Rehearse classic and modern jazz charts for school concerts",
+        "schedule": "Fridays, 3:15 PM - 4:30 PM",
+        "max_participants": 18,
+        "participants": ["claire@mergington.edu"]
     }
 }
 
@@ -61,6 +85,12 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
+
+    # Validate student is not already signed up and capacity is not full
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student is already signed up")
+    if len(activity["participants"]) >= activity["max_participants"]:
+        raise HTTPException(status_code=400, detail="Activity is full")
 
     # Add student
     activity["participants"].append(email)
