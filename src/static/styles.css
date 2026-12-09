@@ -142,3 +142,22 @@ footer {
   padding: 20px;
   color: #666;
 }
+
+.participants-section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #ccc;
+}
+
+.participants-list {
+  margin: 6px 0 0 18px;
+  color: #444;
+  font-size: 14px;
+}
+
+.participants-empty {
+  margin: 6px 0 0;
+  color: #777;
+  font-style: italic;
+  font-size: 14px;
+}
